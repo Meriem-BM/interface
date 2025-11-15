@@ -4,8 +4,6 @@ import "./globals.css";
 import PWARegister from "./pwa-register";
 import ThirdwebProviderWrapper from "@/components/providers/thirdweb-provider";
 import { NavigationTabs } from "@/components/navigation-tabs";
-import { PWAInstaller } from "@/components/pwa-installer";
-import { LayoutClient } from "@/components/layout/layout-client";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,10 +19,6 @@ export const metadata: Metadata = {
   title: "Impossible Dimension",
   description: "A Next.js app with PWA support.",
   manifest: "/manifest.json",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
 };
 
 export default function RootLayout({
@@ -45,12 +39,10 @@ export default function RootLayout({
                 <NavigationTabs />
               </div>
               <main className="max-w-7xl mx-auto px-4 py-6 lg:py-12 flex flex-col flex-1 min-h-0 gap-4 md:gap-6 pt-16 md:pt-20">
-                <LayoutClient />
                 {children}
               </main>
             </div>
           </div>
-          <PWAInstaller />
         </ThirdwebProviderWrapper>
       </body>
     </html>
